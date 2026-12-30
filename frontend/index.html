@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeuroScan3D — 3D Brain MRI Tumor Segmentation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NeuroScan3D</h1>
+      <p class="subtitle">3D UNet FLAIR MRI tumor segmentation prototype — not for clinical diagnosis.</p>
+    </div>
+    <span class="badge" id="model-badge">Model ready</span>
+  </header>
+
+  <form id="form">
+    <label class="field">Scan file
+      <input type="file" id="file" accept=".nii,.gz,.zip" required>
+    </label>
+    <label class="field">Modality
+      <select id="modality">
+        <option value="mri">Brain MRI (3D UNet)</option>
+        <option value="ct">CT (3D Bone View Only)</option>
+      </select>
+    </label>
+    <button type="submit" id="analyze-btn">Analyze scan</button>
+    <button type="button" id="sample-btn" class="secondary">Load sample MRI</button>
+  </form>
+
+  <div class="status-row">
+    <p id="status" role="status">Choose a .nii, .nii.gz or DICOM .zip file, or click "Load sample MRI".</p>
+    <div id="meta" class="meta" hidden></div>
+  </div>
+
+  <main>
+    <section class="panel view3d-wrap">
+      <div class="panel-bar">
+        <span>3D Surface &amp; Tumor Mesh</span>
+        <div class="panel-actions">
+          <label class="inline-check"><input type="checkbox" id="show-mesh-flag" checked> Show 3D tumor</label>
+          <button type="button" id="reset-cam" class="mini" hidden>Reset view</button>
+        </div>
+      </div>
+      <div class="view3d-stage">
+        <div id="view3d" aria-label="3D model"></div>
+        <p class="empty-hint overlay-hint" id="view3d-empty">Upload a scan or load the sample MRI to render the 3D surface.</p>
+      </div>
+    </section>
+
+    <section class="panel film">
+      <div class="panel-bar">
+        <span>Axial Slice Reviewer</span>
+        <span id="slice-label" class="slice-label">—</span>
+      </div>
+      <div class="slice-frame">
+        <img id="slice" alt="Scan slice" hidden>
+        <p class="empty-hint" id="slice-empty">No scan loaded yet.</p>
+      </div>
+      <div class="slider-row">
+        <button type="button" id="prev-slice" class="mini" disabled aria-label="Previous slice">◀</button>
+        <input type="range" id="z" min="0" max="0" value="0" disabled aria-label="Slice index">
+        <button type="button" id="next-slice" class="mini" disabled aria-label="Next slice">▶</button>
+      </div>
+      <label class="inline-check"><input type="checkbox" id="overlay" checked> Show segmentation overlay</label>
+      <div class="diagnosis-wrap" id="diagnosis-wrap">
+        <h2>Tumor / Disease Classification</h2>
+        <div id="diagnosis-card" class="diagnosis-card">
+          <p class="empty-hint left">Load a Brain MRI scan to predict disease type.</p>
+        </div>
+      </div>
+      <div class="regions-wrap">
+        <h2>Segmented Regions</h2>
+        <ul id="regions"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
